@@ -6,7 +6,7 @@ let
     name = "search";
     runtimeInputs = with pkgs; [ ripgrep fzf bat neovim ];
     text = ''
-      rga --line-number --no-heading . "''${1:-.}" \
+      rg --line-number --no-heading . "''${1:-.}" \
         | fzf --delimiter : \
               --preview 'bat --color=always --highlight-line {2} {1}' \
               --bind 'enter:become(nvim +{2} {1})'
