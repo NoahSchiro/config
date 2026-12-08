@@ -1,5 +1,18 @@
 { config, pkgs, ... }:
 
+# This nifty little thing is basically a search engine in the command line
+let
+  search = pkgs.writeShellApplication {
+    name = "search";
+    runtimeInputs = with pkgs; [ ripgrep fzf bat neovim ];
+    text = ''
+      rga --line-number --no-heading . "''${1:-.}" \
+        | fzf --delimiter : \
+              --preview 'bat --color=always --highlight-line {2} {1}' \
+              --bind 'enter:become(nvim +{2} {1})'
+    '';
+  };
+in
 {
   imports =
     [
@@ -244,6 +257,7 @@
     qemu
     perf
     ripgrep
+    search
     google-cloud-sdk
     awscli2
 
